@@ -45,59 +45,26 @@ class BdTeste:
             cursor.close()
             conexao.close()
 
-    def inserir_professor(self, pnumero, pnome, departamento):
+    
+    
+    def inserir_muitos_professor(self, lista_professores):
+        """ NOVO MÉTODO: Essencial para automação (insere vários de uma vez) """
         conexao = self.conectar_banco()
         if conexao is None: return False
         try:
             cursor = conexao.cursor()
-            sql = """INSERT INTO professor (pnumero, pnome, departamento) VALUES (%s,%s, %s)"""
-            cursor.execute (sql,(pnumero, pnome, departamento))
+            sql = "INSERT INTO professor (pnumero, pnome, departamento) VALUES (%s, %s, %s)"
+            cursor.executemany(sql, lista_professores) # Otimizado para automação
             conexao.commit()
-            print (f"O professor {pnome} foi inserido com sucesso")
+            print(f"{cursor.rowcount} professores processados com sucesso.")
             return True
         except Error as erro:
-            print (f"erro ao inserir: {erro}")
+            print(f"erro ao inserir: {erro}")
             conexao.rollback()
             return False
         finally:
             cursor.close()
             conexao.close()
-    
-    def inserir_historico(self, Matricula, tnumero, nota):
-        conexao = self.conectar_banco()
-        if conexao is None: return False
-        try:
-            cursor = conexao.cursor()
-            sql = """INSERT INTO historico (Matricula, tnumero, nota) VALUES (%s,%s, %s)"""
-            cursor.execute(sql,(Matricula, tnumero, nota))
-            conexao.commit()
-            print (f"O historico foi inserido com sucesso")
-            return True
-        except Error as erro:
-            print (f"erro ao inserir: {erro}")
-            conexao.rollback()
-            return False
-        finally:
-            cursor.close()
-            conexao.close()
-    
-    def criar_tabela(self):
-        conexao = self.conectar_banco()
-        if conexao:
-            cursor = conexao.cursor()
-            sql = """
-            CREATE TABLE IF NOT EXISTS alunos (
-                Anome varchar (1000) not null,
-                Matricula int  not null primary key,
-                sexo varchar (20),
-                curso varchar (100) 
-                )
-            """
-            cursor.execute(sql)
-            conexao.commit()
-            cursor.close()
-            conexao.close()
-            print("Tabela criada!")
    
     def listar_todos(self):
         conexao = self.conectar_banco()
@@ -114,7 +81,7 @@ class BdTeste:
         conexao = self.conectar_banco()
         if conexao:
             cursor = conexao.cursor()
-            cursor.execute("SELECT pnome, departamento FROM professor ORDER BY pnome")
+            cursor.execute("SELECT * FROM professor ORDER BY pnumero")
             professores = cursor.fetchall()
             cursor.close()
             conexao.close()
@@ -131,13 +98,20 @@ if __name__ == "__main__":
     )
    
     # Exemplo de Automação: Imagine que você leu esses dados de um CSV
-    lista_automatizada = [
+    lista_automatizada_alunos = [
         ("Pedro luiz", 102244598, "Masculino", "dados"),
         ("Maria antonia", 102244599, "Feminino", "Medicina")
     ]
+    lista_automatizada_professores =[
+        (1237, "Renatha Batista", "Álgebra"),
+        (1238, "Thyago Alves Sobreira", "Estrutura de Dados"),
+        (1239, "Marcelo da Silva", "POO")
+    ]
     
     # Inserir alunos de uma vez
-    gerenciador.inserir_muitos_alunos(lista_automatizada)
+    #gerenciador.inserir_muitos_alunos(lista_automatizada_alunos)
+   
+    gerenciador.inserir_muitos_professor(lista_automatizada_professores)
     
  
     print("\nTodos os alunos:")
