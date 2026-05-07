@@ -131,11 +131,11 @@ if __name__ == "__main__":
         database="faculdade"
     )
     """  #inserir historico do alunos
-    gerenciador.inserir_historico (202234567, 1, 9.5)
+    gerenciador.inserir_historico (202234567, 1, 9.5)"""
    
     #inserir alunos e professores
-    gerenciador.inserir_aluno("Larissa Fernandes", 202234578, "Feminino", "Educação Física")
-    gerenciador.inserir_professor(1235, "Leandro", "calculos")"""
+    gerenciador.inserir_aluno("Rayssa Rachel", 102244579, "Feminino", "Biomedicina")
+    gerenciador.inserir_professor(1236, "Weber", "Analise exploratoria de dados")
  
     #listar todos os alunos
     print("\nTodos os alunos:")
