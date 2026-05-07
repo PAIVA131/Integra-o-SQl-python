@@ -1,0 +1,1 @@
+Este projeto foi desenvolvido como um ambiente de testes e prova de conceito (PoC) para validar a integração entre Python e bancos de dados MySQL. O objetivo principal é fornecer uma estrutura robusta e reutilizável que sirva de ponto de partida para novos projetos que exijam persistência de dados.
