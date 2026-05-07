@@ -55,11 +55,7 @@ nota float,
 	constraint fk_aluno_historico foreign key (hist_Matricula)
 	references alunos(Matricula)
  );
- drop table historico;
-
- select * from alunos;
- select * from professor;
- select * from historico;
+ 
 
  
  
