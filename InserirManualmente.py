@@ -100,12 +100,23 @@ class BdTeste:
             cursor.close()
             conexao.close()
             print("Tabela criada!")
-    
+   
     def listar_todos(self):
         conexao = self.conectar_banco()
         if conexao:
             cursor = conexao.cursor()
             cursor.execute("SELECT * FROM Alunos ORDER BY Anome")
+            alunos = cursor.fetchall()
+            cursor.close()
+            conexao.close()
+            return alunos
+        return []
+    
+    def listar_professores(self):
+        conexao = self.conectar_banco()
+        if conexao:
+            cursor = conexao.cursor()
+            cursor.execute("SELECT pnome, departamento FROM professor ORDER BY pnome")
             alunos = cursor.fetchall()
             cursor.close()
             conexao.close()
@@ -119,17 +130,18 @@ if __name__ == "__main__":
         password="LfP830688*",
         database="faculdade"
     )
-    
+    """  #inserir historico do alunos
     gerenciador.inserir_historico (202234567, 1, 9.5)
-    gerenciador.inserir_historico (202234578, 1, 9.0)
-    gerenciador.inserir_historico (202400875, 2, 9.2)
-    gerenciador.inserir_historico (202400876, 2, 8.5)
-
-"""gerenciador.inserir_aluno("Larissa Fernandes", 202234578, "Feminino", "Educação Física")
-   gerenciador.inserir_professor(1235, "Leandro", "calculos")
-    
+   
+    #inserir alunos e professores
+    gerenciador.inserir_aluno("Larissa Fernandes", 202234578, "Feminino", "Educação Física")
+    gerenciador.inserir_professor(1235, "Leandro", "calculos")"""
  
-
-     print("\nTodos os alunos:")
+    #listar todos os alunos
+    print("\nTodos os alunos:")
     for alunos in gerenciador.listar_todos():
-        print(alunos)"""
+        print(alunos)
+    
+    print ("\ntodos os professores")
+    for professor in gerenciador.listar_professores():
+        print(professor)
