@@ -23,7 +23,6 @@ class BdTeste:
             return None
 
     def inserir_muitos_alunos(self, lista_alunos):
-        """ NOVO MÉTODO: Essencial para automação (insere vários de uma vez) """
         conexao = self.conectar_banco()
         if conexao is None: return False
         try:
@@ -40,11 +39,8 @@ class BdTeste:
         finally:
             cursor.close()
             conexao.close()
-
-    
-    
+ 
     def inserir_muitos_professor(self, lista_professores):
-        """ NOVO MÉTODO: Essencial para automação (insere vários de uma vez) """
         conexao = self.conectar_banco()
         if conexao is None: return False
         try:
@@ -85,15 +81,14 @@ class BdTeste:
         return []
 
 if __name__ == "__main__":
-    # Agora as informações sensíveis vêm do ambiente, não ficam expostas no código
+    
     gerenciador = BdTeste(
        host=os.getenv('DB_HOST'),
        user=os.getenv('DB_USER'),
-       password=os.getenv('DB_PASS'), # Valor padrão se o .env não existir
+       password=os.getenv('DB_PASS'),
        database=os.getenv('DB_NAME')
     )
     """
-    # Exemplo de Automação: Imagine que você leu esses dados de um CSV
     lista_automatizada_alunos = [
         ("Pedro luiz", 102244598, "Masculino", "dados"),
         ("Maria antonia", 102244599, "Feminino", "Medicina")
